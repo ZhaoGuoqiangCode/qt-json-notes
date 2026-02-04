@@ -309,17 +309,17 @@ QJsonObject obj = doc.object()   /   QJsonArray arr = doc.array()
 ```
 
 ### <font style="color:rgb(0, 0, 0);">🔹</font><font style="color:rgb(0, 0, 0);"> 核心说明</font>
-1. **<font style="color:rgb(0, 0, 0);">发送和接收都是</font>****<font style="color:rgb(0, 0, 0);"> </font>**`**<font style="color:rgb(0, 0, 0);">QByteArray</font>**`
+1. **<font style="color:rgb(0, 0, 0);">发送和接收都是 QByteArray </font>**
     - <font style="color:rgb(0, 0, 0);">JSON 文本本质上是 UTF-8 编码的字节流</font>
     - <font style="color:rgb(0, 0, 0);">网络/文件都直接传输字节流</font>
 2. **<font style="color:rgb(0, 0, 0);">QString 只是显示/调试用</font>**
-    - <font style="color:rgb(0, 0, 0);">可以从</font><font style="color:rgb(0, 0, 0);"> </font>`<font style="color:rgb(0, 0, 0);">QByteArray</font>`<font style="color:rgb(0, 0, 0);"> </font><font style="color:rgb(0, 0, 0);">用</font><font style="color:rgb(0, 0, 0);"> </font>`<font style="color:rgb(0, 0, 0);">QString::fromUtf8()</font>`<font style="color:rgb(0, 0, 0);"> </font><font style="color:rgb(0, 0, 0);">转换</font>
+    - <font style="color:rgb(0, 0, 0);">可以从 QByteArray 用 QString::fromUtf8() 转换</font>
     - <font style="color:rgb(0, 0, 0);">不能直接发送</font>
 3. **<font style="color:rgb(0, 0, 0);">互转技巧</font>**
-    - `<font style="color:rgb(0, 0, 0);">QJsonObject</font>`<font style="color:rgb(0, 0, 0);"> </font><font style="color:rgb(0, 0, 0);">↔</font><font style="color:rgb(0, 0, 0);"> </font>`<font style="color:rgb(0, 0, 0);">QVariantMap</font>`
-    - `<font style="color:rgb(0, 0, 0);">QJsonArray</font>`<font style="color:rgb(0, 0, 0);"> </font><font style="color:rgb(0, 0, 0);">↔</font><font style="color:rgb(0, 0, 0);"> </font>`<font style="color:rgb(0, 0, 0);">QVariantList</font>`
-    - `<font style="color:rgb(0, 0, 0);">QJsonValue</font>`<font style="color:rgb(0, 0, 0);"> </font><font style="color:rgb(0, 0, 0);">↔</font><font style="color:rgb(0, 0, 0);"> </font>`<font style="color:rgb(0, 0, 0);">QVariant</font>`
+    - <font style="color:rgb(0, 0, 0);">QJsonObject </font><font style="color:rgb(0, 0, 0);">↔</font><font style="color:rgb(0, 0, 0);"> QVariantMap</font>
+    - <font style="color:rgb(0, 0, 0);">QJsonArray </font><font style="color:rgb(0, 0, 0);">↔</font><font style="color:rgb(0, 0, 0);"> QVariantMap</font>
+    - <font style="color:rgb(0, 0, 0);">QJsonValue </font><font style="color:rgb(0, 0, 0);">↔</font><font style="color:rgb(0, 0, 0);"> QVariant</font>
 4. **<font style="color:rgb(0, 0, 0);">toJson / fromJson</font>**
-    - `<font style="color:rgb(0, 0, 0);">QJsonDocument::toJson()</font>`<font style="color:rgb(0, 0, 0);"> </font><font style="color:rgb(0, 0, 0);">→</font><font style="color:rgb(0, 0, 0);"> </font>`<font style="color:rgb(0, 0, 0);">QByteArray</font>`
-    - `<font style="color:rgb(0, 0, 0);">QJsonDocument::fromJson(QByteArray)</font>`<font style="color:rgb(0, 0, 0);"> → </font>`<font style="color:rgb(0, 0, 0);">QJsonDocument</font>`
+    - QJsonDocument::toJson() ➡️ QByteArray
+    - QJsonDocument::fromJson(QByteArray) ➡️ QJsonDocument
 
